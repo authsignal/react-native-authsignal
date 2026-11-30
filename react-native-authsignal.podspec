@@ -18,7 +18,20 @@ Pod::Spec.new do |s|
   s.private_header_files = "ios/**/*.h"
 
   s.dependency "React-Core"
-  s.dependency 'Authsignal', '~> 2.14.1'
+
+  # CocoaPods trunk is read-only from December 2, 2026, so new versions of the
+  # iOS SDK are only published as a Swift package. React Native 0.75+ can pull
+  # in Swift packages via spm_dependency; older versions fall back to the last
+  # version published on trunk.
+  if defined?(spm_dependency)
+    spm_dependency(s,
+      url: 'https://github.com/authsignal/authsignal-ios.git',
+      requirement: { kind: 'upToNextMinorVersion', minimumVersion: '2.14.1' },
+      products: ['Authsignal']
+    )
+  else
+    s.dependency 'Authsignal', '~> 2.14.1'
+  end
 
   # Use install_modules_dependencies helper to install the dependencies if React Native version >=0.71.0.
   # See https://github.com/facebook/react-native/blob/febf6b7f33fdb4904669f99d795eba4c0f95d7bf/scripts/cocoapods/new_architecture.rb#L79.
