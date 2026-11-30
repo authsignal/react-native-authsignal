@@ -1,7 +1,7 @@
 import Authsignal
 import Foundation
 
-private let authsignalReactNativeVersion = "3.4.1"
+private let authsignalReactNativeVersion = "3.5.0"
 
 enum RequestMetadata {
   static func configure() {
